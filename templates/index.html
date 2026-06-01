@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Pagos — De error a solución</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-logo">AP</div>
+                <div>
+                    <h1>AppPagos</h1>
+                    <p>Caso herramientas</p>
+                </div>
+            </div>
+
+            <nav class="side-nav">
+                <button class="nav-link active" data-section="inicio">
+                    <span>🏠</span> Inicio
+                </button>
+                <button class="nav-link" data-section="pagos">
+                    <span>💳</span> App de pagos
+                </button>
+                <button class="nav-link" data-section="jira">
+                    <span>📌</span> Jira
+                </button>
+                <button class="nav-link" data-section="slack">
+                    <span>💬</span> Slack
+                </button>
+                <button class="nav-link" data-section="github">
+                    <span>🧑‍💻</span> GitHub
+                </button>
+                <button class="nav-link" data-section="confluence">
+                    <span>📘</span> Confluence
+                </button>
+                <button class="nav-link" data-section="trazabilidad">
+                    <span>🔎</span> Trazabilidad
+                </button>
+            </nav>
+
+            <div class="sidebar-card">
+                <p class="small-title">Ticket principal</p>
+                <strong>APP-9</strong>
+                <span>Error al procesar pago</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <div>
+                    <h2>Proyecto: App de Pagos — De error a solución</h2>
+                    <p>Simulación local del flujo Confluence → Jira → Slack → GitHub.</p>
+                </div>
+                <button class="reset-btn" id="resetBtn">Reiniciar demo</button>
+            </header>
+
+            <section class="section active" id="inicio">
+                <div class="hero-card">
+                    <div>
+                        <span class="badge">Actividad final</span>
+                        <h2>Demostración de herramientas de gestión</h2>
+                        <p>
+                            Esta app local simula el caso del documento: un usuario reporta que
+                            <strong>“La app se cierra al pagar”</strong>. Después se registra el error en Jira,
+                            se notifica en Slack, se corrige en GitHub y se documenta en Confluence.
+                        </p>
+                        <div class="hero-actions">
+                            <button class="primary-btn" data-go="pagos">Probar app de pagos</button>
+                            <button class="secondary-btn" data-go="trazabilidad">Ver trazabilidad</button>
+                        </div>
+                    </div>
+                    <div class="phone-preview">
+                        <div class="phone-top"></div>
+                        <h3>Pago rápido</h3>
+                        <p>Servicio seleccionado</p>
+                        <div class="mini-price">$249.00</div>
+                        <button>Procesar pago</button>
+                    </div>
+                </div>
+
+                <div class="grid-4">
+                    <article class="tool-card">
+                        <span>📘</span>
+                        <h3>Confluence</h3>
+                        <p>Se documenta la descripción del sistema, requisitos, manual básico y lecciones aprendidas.</p>
+                    </article>
+                    <article class="tool-card">
+                        <span>📌</span>
+                        <h3>Jira</h3>
+                        <p>Se crea un ticket tipo Bug con prioridad Alta para dar seguimiento al error.</p>
+                    </article>
+                    <article class="tool-card">
+                        <span>💬</span>
+                        <h3>Slack</h3>
+                        <p>Se notifica al equipo en el canal #incidencias-criticas.</p>
+                    </article>
+                    <article class="tool-card">
+                        <span>🧑‍💻</span>
+                        <h3>GitHub</h3>
+                        <p>Se crea la rama fix/error-pago y se realiza el commit con el ID del ticket.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="pagos">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Front de la app</span>
+                        <h2>Simulación de pago</h2>
+                        <p>Selecciona un producto y procesa el pago. La opción de error viene activada para demostrar el caso.</p>
+                    </div>
+                    <label class="switch-row">
+                        <input type="checkbox" id="errorToggle" checked>
+                        <span>Simular error al pagar</span>
+                    </label>
+                </div>
+
+                <div class="payment-layout">
+                    <div class="products-panel">
+                        <h3>Productos / servicios</h3>
+                        <div class="products" id="products"></div>
+                    </div>
+
+                    <div class="checkout-panel">
+                        <h3>Formulario de pago</h3>
+                        <div class="selected-product" id="selectedProductBox"></div>
+                        <form id="paymentForm">
+                            <label>
+                                Nombre del titular
+                                <input type="text" id="cardName" value="Diego Salinas" required>
+                            </label>
+                            <label>
+                                Número de tarjeta
+                                <input type="text" id="cardNumber" value="4242 4242 4242 4242" required>
+                            </label>
+                            <div class="form-row">
+                                <label>
+                                    Vencimiento
+                                    <input type="text" value="12/28" required>
+                                </label>
+                                <label>
+                                    CVV
+                                    <input type="password" value="123" required>
+                                </label>
+                            </div>
+                            <button class="primary-btn full" type="submit">Procesar pago</button>
+                        </form>
+                        <div class="status-box" id="paymentStatus">
+                            Esperando acción del usuario.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="jira">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Cerebro del proyecto</span>
+                        <h2>Jira — Registro del Bug</h2>
+                        <p>Tablero simulado con el ticket <strong>APP-9: Error al procesar pago</strong>.</p>
+                    </div>
+                    <button class="primary-btn" id="moveJiraBtn">Mover estado</button>
+                </div>
+
+                <div class="jira-board">
+                    <div class="jira-column">
+                        <h3>To Do</h3>
+                        <div class="ticket-list" id="todoList"></div>
+                    </div>
+                    <div class="jira-column">
+                        <h3>In Progress</h3>
+                        <div class="ticket-list" id="progressList"></div>
+                    </div>
+                    <div class="jira-column">
+                        <h3>Done</h3>
+                        <div class="ticket-list" id="doneList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="slack">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Central de comunicación</span>
+                        <h2>Slack — Canales del equipo</h2>
+                        <p>Mensajes simulados para #dev-app y #incidencias-criticas.</p>
+                    </div>
+                    <button class="primary-btn" id="sendSlackBtn">Enviar actualización</button>
+                </div>
+
+                <div class="slack-layout">
+                    <div class="slack-sidebar">
+                        <strong>Canales</strong>
+                        <button class="slack-channel active" data-channel="incidencias"># incidencias-criticas</button>
+                        <button class="slack-channel" data-channel="dev"># dev-app</button>
+                        <button class="slack-channel" data-channel="stakeholders"># stakeholders</button>
+                    </div>
+                    <div class="slack-chat">
+                        <div class="chat-header" id="chatHeader"># incidencias-criticas</div>
+                        <div class="messages" id="messages"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="github">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Control de código</span>
+                        <h2>GitHub — Rama y commit</h2>
+                        <p>Simulación del repositorio y corrección del error.</p>
+                    </div>
+                    <button class="primary-btn" id="createGithubBtn">Crear corrección</button>
+                </div>
+
+                <div class="github-card">
+                    <div class="repo-header">
+                        <div>
+                            <h3>caso-herramientas/app-pagos</h3>
+                            <p>Repositorio local de demostración</p>
+                        </div>
+                        <span class="repo-badge">Public</span>
+                    </div>
+
+                    <div class="code-box">
+                        <div class="code-title">Rama actual: <strong id="branchName">main</strong></div>
+                        <pre id="codeBlock"><code>function procesarPago(datosPago) {
+    // Versión inicial: no controla errores
+    return enviarPago(datosPago);
+}</code></pre>
+                    </div>
+
+                    <div class="commit-list" id="commitList"></div>
+                </div>
+            </section>
+
+            <section class="section" id="confluence">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Documentación</span>
+                        <h2>Confluence — Página del proyecto</h2>
+                        <p>Contenido resumido de la página creada para la actividad.</p>
+                    </div>
+                </div>
+
+                <div class="doc-page">
+                    <h1>Proyecto: App de Pagos — De error a solución</h1>
+                    <h2>Descripción del sistema</h2>
+                    <p>
+                        El sistema permite realizar pagos desde una app. El usuario inicia sesión,
+                        selecciona un producto o servicio, confirma datos y finaliza la transacción.
+                    </p>
+                    <h2>Requisitos</h2>
+                    <ul>
+                        <li>Procesar pagos.</li>
+                        <li>Mostrar confirmación si el pago es correcto.</li>
+                        <li>Mostrar mensaje de error si el pago falla.</li>
+                        <li>Registrar incidencias en Jira.</li>
+                        <li>Notificar problemas críticos en Slack.</li>
+                        <li>Guardar cambios de código en GitHub.</li>
+                    </ul>
+                    <h2>Manual básico</h2>
+                    <ol>
+                        <li>Abrir la app.</li>
+                        <li>Iniciar sesión.</li>
+                        <li>Seleccionar un producto.</li>
+                        <li>Presionar el botón de pagar.</li>
+                        <li>Confirmar los datos del pago.</li>
+                    </ol>
+                    <h2>Lecciones aprendidas</h2>
+                    <p>
+                        Se aprendió que un proyecto necesita comunicación, documentación y control de cambios.
+                        No basta con programar; también se debe registrar y dar seguimiento a los problemas.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" id="trazabilidad">
+                <div class="section-title">
+                    <div>
+                        <span class="badge">Evidencia del ciclo</span>
+                        <h2>Trazabilidad del problema</h2>
+                        <p>La trazabilidad aparece cuando el ID <strong>APP-9</strong> se mantiene durante todo el proceso.</p>
+                    </div>
+                </div>
+
+                <div class="timeline" id="timeline"></div>
+
+                <div class="improvement-card">
+                    <h3>Mejora propuesta</h3>
+                    <p>
+                        Usar una plantilla obligatoria para reportar bugs en Jira con descripción,
+                        pasos para reproducir, resultado esperado, resultado actual, prioridad,
+                        responsable, evidencia, ID del commit y estado final.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <span class="modal-icon">⚠️</span>
+            <h2>La app se cierra al pagar</h2>
+            <p>
+                Se simuló el problema reportado por el usuario. Ahora se generará el flujo de atención:
+                Jira → Slack → GitHub → Done.
+            </p>
+            <div class="modal-actions">
+                <button class="primary-btn" id="createIncidentBtn">Registrar Bug APP-9</button>
+                <button class="secondary-btn" id="goJiraBtn">Ver Jira</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
